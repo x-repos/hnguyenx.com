@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" class="no-js home-immersive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Wind tunnel · Ben</title>
+  <meta name="description" content="A live wind tunnel: machines made of particles in air solved from the Navier–Stokes equations on the GPU.">
+  <meta name="author" content="Hoang Anh (Ben) Nguyen">
+
+  <!-- Open Graph (Facebook / LinkedIn / iMessage / Slack previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hoang Anh (Ben) Nguyen">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Wind tunnel · Hoang Anh (Ben) Nguyen">
+  <meta property="og:description" content="A live wind tunnel: machines made of particles in air solved from the Navier–Stokes equations on the GPU.">
+  <meta property="og:url" content="https://hnguyenx.com/pro/tunnel/">
+  <meta property="og:image" content="https://hnguyenx.com/pro/images/earth-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Earth split open to show its crust, mantle and core">
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wind tunnel · Hoang Anh (Ben) Nguyen">
+  <meta name="twitter:description" content="A live wind tunnel: machines made of particles in air solved from the Navier–Stokes equations on the GPU.">
+  <meta name="twitter:image" content="https://hnguyenx.com/pro/images/earth-og.jpg">
+  <meta name="twitter:image:alt" content="Earth split open to show its crust, mantle and core">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <!-- Icons -->
+  <!-- Pro Mode has its own π: the same mark and size as the home icon, in the Pro gradient -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon-pro.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-pro-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-pro.png?v=2">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/css/home.css?v=40">
+
+  <script>
+    document.documentElement.className =
+      document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+    // "Play it anyway" (home.js) asked for the animation in spite of Reduce Motion
+    try { if (localStorage.getItem('pro-motion') === '1') document.documentElement.className += ' motion-ok'; } catch (e) {}
+    // the saved language before the first paint (nav.js does the rest)
+    try { const lang = localStorage.getItem('site-lang'); if (lang === 'en' || lang === 'vi') document.documentElement.setAttribute('lang', lang); } catch (e) {}
+  </script>
+</head>
+
+<body class="home-body tunnel-page">
+
+  <!-- Top nav -->
+  <nav class="home-topnav" aria-label="Primary">
+    <a class="home-topnav__brand" href="../../" aria-label="Home, Hoang Anh Nguyen">
+      <span class="brand-pi">π</span>
+      <span class="brand-name">Hoang Anh (Ben) Nguyen</span>
+    </a>
+    <ul class="home-topnav__primary">
+      <li><a href="../">Pro</a></li>
+      <li><a href="../../play/"><span lang="en">Play</span><span lang="vi">Chơi</span></a></li>
+      <li><a href="../../blog/">Blog</a></li>
+    </ul>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+    <div class="home-topnav__dropdown">
+      <a class="nav-social-link" href="https://www.facebook.com/sipkaro" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82V14.706h-3.13v-3.622h3.13V8.413c0-3.1 1.894-4.788 4.66-4.788 1.325 0 2.464.099 2.794.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622H17.56V24h5.115c.732 0 1.325-.593 1.325-1.324V1.325C24 .593 23.407 0 22.675 0z"/>
+        </svg>
+      </a>
+      <a class="nav-social-link" href="https://www.linkedin.com/in/sipkaro/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+        </svg>
+      </a>
+      <span class="lang-switch__divider" aria-hidden="true"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-switch__btn" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home-main" role="main">
+    <!-- =====================================================
+     The wind tunnel (intro.js): one machine made of particles stands
+     in a live airflow and keeps rebuilding itself: sports car, F1 car,
+     light helicopter, stealth fighter, spaceship.
+     ===================================================== -->
+<section class="home-intro" id="intro" aria-label="Wind tunnel">
+  <canvas class="home-intro__canvas" id="intro-canvas" aria-hidden="true"></canvas>
+  <div class="flow-readout" aria-hidden="true">
+    <span class="flow-readout__live"><span lang="en">Live wind tunnel</span><span lang="vi">Hầm gió trực tiếp</span></span>
+    <span class="flow-readout__name" id="flow-name"><span lang="en">Sports car</span><span lang="vi">Xe thể thao</span></span>
+    <span class="flow-readout__solver"><span lang="en">Navier–Stokes, solved on the GPU</span><span lang="vi">Navier–Stokes, giải trên GPU</span></span>
+    <span class="flow-readout__eq" id="flow-eq">ρ(∂u/∂t + (u·∇)u) = −∇p + ∇·τ + f</span>
+  </div>
+  <div class="home-intro__words">
+    <p class="home-scene__eyebrow">
+      <span lang="en">Physics · Simulation · Machine learning</span>
+      <span lang="vi">Vật lý · Mô phỏng · Học máy</span>
+    </p>
+    <p class="home-scene__title flow-title">
+      <span lang="en">Teaching machines<br>the laws of physics.</span>
+      <span lang="vi">Dạy máy móc<br>các định luật vật lý.</span>
+    </p>
+    <p class="home-scene__cta">
+      <span lang="en"><span class="flow-cta-fine">Click&nbsp;to&nbsp;transform · drag&nbsp;to&nbsp;turn</span><span class="flow-cta-touch">Tap&nbsp;to&nbsp;transform</span></span>
+      <span lang="vi"><span class="flow-cta-fine">Nhấp&nbsp;để&nbsp;biến&nbsp;hình · kéo&nbsp;để&nbsp;xoay</span><span class="flow-cta-touch">Chạm&nbsp;để&nbsp;biến&nbsp;hình</span></span>
+    </p>
+  </div>
+</section>
+  </main>
+
+  <script>
+    // When the tunnel cannot run (Reduce Motion, no WebGL, three.js did not load), intro.js marks the
+    // section .is-off: say why in a small note under the words, as the Pro page does.
+    (function () {
+      var sec = document.querySelector(".home-intro");
+      if (!sec || !window.MutationObserver) return;
+      var done = false;
+      new MutationObserver(function () {
+        if (done || !sec.classList.contains("is-off")) return;
+        done = true;
+        var force = false;
+        try { force = localStorage.getItem("pro-motion") === "1"; } catch (e) {}
+        var reason = !window.THREE ? "libs" : (matchMedia("(prefers-reduced-motion: reduce)").matches && !force) ? "reduced-motion" : "webgl";
+        var TEXT = {
+          "reduced-motion": ["The wind tunnel is off because Reduce\u00a0Motion is turned on in this device's settings.",
+                             "Hầm gió đang tắt vì thiết bị này đang bật Giảm\u00a0chuyển\u00a0động."],
+          "webgl": ["The wind tunnel needs WebGL, which this browser has turned off or does not support.",
+                    "Hầm gió cần WebGL, nhưng trình duyệt này đã tắt hoặc không hỗ trợ."],
+          "libs": ["The wind tunnel could not load its libraries. Check the connection or a content blocker, then reload.",
+                   "Không tải được thư viện cho hầm gió. Hãy kiểm tra kết nối hoặc trình chặn nội dung rồi tải lại."]
+        }[reason];
+        document.body.classList.add("home-fallback", "home-fallback--" + reason);
+        var note = document.createElement("div");
+        note.className = "home-fallback-note";
+        note.innerHTML = '<span lang="en"></span><span lang="vi"></span>';
+        note.children[0].textContent = TEXT[0];
+        note.children[1].textContent = TEXT[1];
+        if (reason === "reduced-motion") {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerHTML = '<span lang="en">Play it anyway</span><span lang="vi">Vẫn phát</span>';
+          btn.addEventListener("click", function () {
+            try { localStorage.setItem("pro-motion", "1"); } catch (e) {}
+            location.reload();
+          });
+          note.appendChild(btn);
+        }
+        (document.querySelector(".home-intro__words") || document.body).appendChild(note);
+      }).observe(sec, { attributes: true, attributeFilter: ["class"] });
+    })();
+  </script>
+  <!-- the tunnel's own scripts; KaTeX only typesets its equation, so it comes on its own time -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" async onload="document.dispatchEvent(new Event('pro:katex'))"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
+  <script src="../assets/js/machines.js?v=14" defer></script>
+  <script src="../assets/js/machines-f1.js?v=6" defer></script>
+  <script src="../assets/js/machines-ground.js?v=14" defer></script>
+  <script src="../assets/js/machines-sky.js?v=8" defer></script>
+  <script src="../assets/js/machines-space.js?v=5" defer></script>
+  <script src="../assets/js/machines-coupe.js?v=4" defer></script>
+  <script src="../assets/js/flow.js?v=10" defer></script>
+  <script src="../assets/js/intro.js?v=38" defer></script>
+  <script src="../assets/js/nav.js?v=8" defer></script>
+</body>
+</html>

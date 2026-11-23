@@ -15,6 +15,7 @@ reused, redistributed or used commercially without written permission. See
 - `index.html` — the whole main page (about, research interests, publications, talks, projects, contact, Pi)
 - `style.css` — styling of the main page and the blog (Crimson Pro, self-hosted in `assets/fonts/`)
 - `pro/` — animated "Pro Mode" homepage (three.js/GSAP, ported from the old site)
+- `pro/tunnel/` — the live wind tunnel (machines made of particles in air solved on the GPU), its own page in Pro Mode
 - `blog/` — blog index and posts
 - `pi/` — the Pi Collection page and its SVG/PNG downloads
 - `play/` — games: a chooser page and one folder per game (`pi/` Pi Flight, `chess/` Chess, `caro/` Caro, `chinesechess/` Chinese Chess (`cotuong/` is the old address and redirects), `qubit/` Qubit, `blocks/` Lattice, `orbit/` Orbit Sling, `run/` Pi Run, `link/` Pair Path); link-preview pictures in `og/`, no build step

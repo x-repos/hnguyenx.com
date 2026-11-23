@@ -89,8 +89,8 @@
       });
       note.appendChild(btn);
     }
-    // under the call to action on the first page, in the page's flow, so it covers no text
-    (document.querySelector(".home-intro__words") || document.body).appendChild(note);
+    // under the words of the portrait page, in the page's flow, so it covers no text
+    (document.querySelector(".home-scene--hero .home-scene__inner") || document.body).appendChild(note);
   }
 
   // ----------------------------------------------------------

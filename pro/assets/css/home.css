@@ -1227,24 +1227,24 @@ html.lenis, html.lenis body { height: auto; }
 }
 .home-intro__canvas.is-ready { opacity: 1; }
 
-/* While the page loads, the whole screen is black with only the π logo in the middle, breathing
+/* The wind tunnel page (tunnel/). While it loads, the whole screen is black with only the π logo in the middle, breathing
    softly. It shows with the first paint (inlined here) and lifts once the live tunnel is up (intro.js
    marks the section .is-live), or when home.js shows its still page instead (.home-fallback). It
    lifts by itself after 4 s if the tunnel gave up (.is-off) and after 8 s whatever happens. */
-html.js body.home-body::before,
-html.js body.home-body::after {
+html.js body.tunnel-page::before,
+html.js body.tunnel-page::after {
   content: "";
   position: fixed;
   z-index: 10000;
   pointer-events: none;
   transition: opacity 0.6s ease, visibility 0s linear 0.6s;
 }
-html.js body.home-body::before {
+html.js body.tunnel-page::before {
   inset: 0;
   background: #000;
   animation: pro-cover-off 0.6s ease 8s forwards;
 }
-html.js body.home-body::after {
+html.js body.tunnel-page::after {
   left: 50%;
   top: 50%;
   width: 96px;
@@ -1255,20 +1255,20 @@ html.js body.home-body::after {
 }
 @keyframes pro-pi-breathe { from { opacity: 0.35; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
 @keyframes pro-cover-off { to { opacity: 0; visibility: hidden; } }
-html.js body.home-body:has(.home-intro.is-live)::before,
-html.js body.home-body:has(.home-intro.is-live)::after,
-html.js body.home-body.home-fallback::before,
-html.js body.home-body.home-fallback::after { animation: none; opacity: 0; visibility: hidden; }
-html.js body.home-body:has(.home-intro.is-off)::before,
-html.js body.home-body:has(.home-intro.is-off)::after {
+html.js body.tunnel-page:has(.home-intro.is-live)::before,
+html.js body.tunnel-page:has(.home-intro.is-live)::after,
+html.js body.tunnel-page.home-fallback::before,
+html.js body.tunnel-page.home-fallback::after { animation: none; opacity: 0; visibility: hidden; }
+html.js body.tunnel-page:has(.home-intro.is-off)::before,
+html.js body.tunnel-page:has(.home-intro.is-off)::after {
   animation: none;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.6s ease 4s, visibility 0s linear 4.6s;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.js:not(.motion-ok) body.home-body::before,
-  html.js:not(.motion-ok) body.home-body::after { display: none; }
+  html.js:not(.motion-ok) body.tunnel-page::before,
+  html.js:not(.motion-ok) body.tunnel-page::after { display: none; }
 }
 .home-intro__words {
   position: relative;
@@ -1501,7 +1501,18 @@ html.no-js .home-scene { min-height: auto; padding: 60px 32px; }
   font: inherit;
   cursor: pointer;
 }
-/* home.js puts it under the call to action on the first page, in the page's flow, so it covers nothing */
+/* home.js puts it under the portrait page's words, the wind tunnel page under its own, in the page's
+   flow, so it covers nothing */
+.home-scene--hero .home-fallback-note {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  z-index: auto;
+  width: auto;
+  max-width: 560px;
+  margin: 24px auto 0;
+}
 .home-intro__words .home-fallback-note {
   position: relative;
   left: auto;
@@ -1517,3 +1528,7 @@ html.no-js .home-scene { min-height: auto; padding: 60px 32px; }
    wraps to a line of its own starts flush with the text */
 .home-intro__words .home-fallback-note > span[lang] { margin-right: 8px; }
 .home-intro__words .home-fallback-note button { margin-left: 0; }
+
+/* The wind tunnel page is one screen: nothing below it to scroll to */
+body.tunnel-page { overflow: hidden; }
+body.tunnel-page .home-intro { height: 100vh; height: 100dvh; }

@@ -41,7 +41,7 @@
   <meta name="theme-color" content="#000000">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/css/home.css?v=39">
+  <link rel="stylesheet" href="assets/css/home.css?v=40">
 
   <script>
     document.documentElement.className =
@@ -53,7 +53,7 @@
   </script>
 </head>
 
-<body class="home-body is-tunnel">
+<body class="home-body">
 
   <!-- Top nav -->
   <nav class="home-topnav" aria-label="Primary">
@@ -62,6 +62,7 @@
       <span class="brand-name">Hoang Anh (Ben) Nguyen</span>
     </a>
     <ul class="home-topnav__primary">
+      <li><a href="tunnel/"><span lang="en">Wind tunnel</span><span lang="vi">Hầm gió</span></a></li>
       <li><a href="../play/"><span lang="en">Play</span><span lang="vi">Chơi</span></a></li>
       <li><a href="../blog/">Blog</a></li>
     </ul>
@@ -89,7 +90,7 @@
     </div>
   </nav>
 
-  <!-- The canvas of the portrait page and the scales below it (the wind tunnel has its own, #intro-canvas) -->
+  <!-- The canvas of the portrait page and the scales below it (the wind tunnel is its own page, tunnel/) -->
   <canvas id="home-canvas" aria-hidden="true"></canvas>
 
   <!-- Scroll progress indicator -->
@@ -103,36 +104,6 @@
   </aside>
 
   <main id="home-main" role="main">
-    <!-- =====================================================
-     The first page — a wind tunnel, a page of its own (intro.js): one
-     machine made of particles stands in a live airflow and keeps
-     rebuilding itself: sports car, F1 car, light helicopter, stealth
-     fighter, spaceship. A scroll turns to the portrait page below.
-     ===================================================== -->
-<section class="home-intro" id="intro" aria-label="Wind tunnel">
-  <canvas class="home-intro__canvas" id="intro-canvas" aria-hidden="true"></canvas>
-  <div class="flow-readout" aria-hidden="true">
-    <span class="flow-readout__live"><span lang="en">Live wind tunnel</span><span lang="vi">Hầm gió trực tiếp</span></span>
-    <span class="flow-readout__name" id="flow-name"><span lang="en">Sports car</span><span lang="vi">Xe thể thao</span></span>
-    <span class="flow-readout__solver"><span lang="en">Navier–Stokes, solved on the GPU</span><span lang="vi">Navier–Stokes, giải trên GPU</span></span>
-    <span class="flow-readout__eq" id="flow-eq">ρ(∂u/∂t + (u·∇)u) = −∇p + ∇·τ + f</span>
-  </div>
-  <div class="home-intro__words">
-    <p class="home-scene__eyebrow">
-      <span lang="en">Physics · Simulation · Machine learning</span>
-      <span lang="vi">Vật lý · Mô phỏng · Học máy</span>
-    </p>
-    <p class="home-scene__title flow-title">
-      <span lang="en">Teaching machines<br>the laws of physics.</span>
-      <span lang="vi">Dạy máy móc<br>các định luật vật lý.</span>
-    </p>
-    <p class="home-scene__cta">
-      <span lang="en"><span class="flow-cta-fine">Scroll to meet me · click&nbsp;to&nbsp;transform · drag&nbsp;to&nbsp;turn</span><span class="flow-cta-touch">Scroll to meet me · tap&nbsp;to&nbsp;transform</span><span class="flow-cta-plain">Scroll to meet me</span></span>
-      <span lang="vi"><span class="flow-cta-fine">Cuộn xuống để gặp tôi · nhấp&nbsp;để&nbsp;biến&nbsp;hình · kéo&nbsp;để&nbsp;xoay</span><span class="flow-cta-touch">Cuộn xuống để gặp tôi · chạm&nbsp;để&nbsp;biến&nbsp;hình</span><span class="flow-cta-plain">Cuộn xuống để gặp tôi</span></span>
-      <span class="home-scroll-cue" aria-hidden="true"></span>
-    </p>
-  </div>
-</section>
 
     <!-- =====================================================
      Scene 1 — Hero / Qubits
@@ -516,18 +487,12 @@
 
   </main>
 
-  <!-- The wind tunnel's scripts first (three.js, the machines, the air, the intro), so it starts as soon as
-       they arrive; rest.js then fetches GSAP, Lenis, home.js and KaTeX -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
-  <script src="assets/js/machines.js?v=14" defer></script>
-  <script src="assets/js/machines-f1.js?v=6" defer></script>
-  <script src="assets/js/machines-ground.js?v=14" defer></script>
-  <script src="assets/js/machines-sky.js?v=8" defer></script>
-  <script src="assets/js/machines-space.js?v=5" defer></script>
-  <script src="assets/js/machines-coupe.js?v=4" defer></script>
-  <script src="assets/js/flow.js?v=10" defer></script>
-  <script src="assets/js/rest.js?v=1" defer></script>
-  <script src="assets/js/intro.js?v=38" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" defer></script>
+  <script src="assets/js/home.js?v=48" defer></script>
   <script src="assets/js/nav.js?v=8" defer></script>
 </body>
 </html>
