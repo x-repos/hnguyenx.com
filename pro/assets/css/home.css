@@ -911,9 +911,7 @@ html.is-turning, html.is-turning * { cursor: grabbing !important; -webkit-user-s
     0 0 18px 2px rgba(143, 214, 255, 0.85),
     0 0 55px 8px rgba(143, 214, 255, 0.4);
   position: relative;
-  animation:
-    hero-portrait-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-    hero-portrait-float 5.5s ease-in-out 1.2s infinite;
+  animation: hero-portrait-float 5.5s ease-in-out 1.2s infinite;
 }
 /* One electron orbits the portrait. It is drawn by home.js on two
    canvases, one behind the photo and one in front, so the electron really
@@ -977,14 +975,6 @@ html.is-turning, html.is-turning * { cursor: grabbing !important; -webkit-user-s
 .hero-portrait--back {
   transform: rotateY(180deg) translateZ(0);
 }
-@keyframes hero-portrait-rise {
-  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.92); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0)    scale(1); }
-}
-/* The portrait page comes after the wind tunnel page: the portrait waits to
-   rise until it is reached (home.js adds .is-arrived). Without the animation
-   (the fallback page) it simply shows. */
-html.js body:not(.home-fallback) .home-scene--hero:not(.is-arrived) .hero-portrait-flip { animation-play-state: paused; }
 @media (max-width: 720px) {
   .hero-portrait-flip {
     width: 110px;

@@ -271,16 +271,9 @@
   if (!canvas) return;
 
   // The wind tunnel (intro.js) is a page of its own before the portrait page. While it covers the
-  // screen this page's cloud is not drawn, the scale ruler waits, and the portrait page's words and
-  // portrait come in when that page is reached, not while it is still out of sight.
+  // screen this page's cloud is not drawn and the scale ruler waits.
   const intro = document.querySelector(".home-intro");
   const introCovers = () => !!intro && window.scrollY < 1;
-  (function portraitArrives() {
-    const hero = document.querySelector(".home-scene--hero");
-    if (!hero) return;
-    if (!intro) { hero.classList.add("is-arrived"); return; }
-    ScrollTrigger.create({ trigger: hero, start: "top 82%", once: true, onEnter: () => hero.classList.add("is-arrived") });
-  })();
 
   // ----- Smooth scrolling (desktop wheel/trackpad only) -----
   // Lenis leaves touch scrolling native, so phones keep their own momentum.
@@ -2577,17 +2570,10 @@
   tick();
 
   // ====================================================
-  // COPY REVEALS — hero settles in on load; every later scene's text
+  // COPY REVEALS — the hero's words are there from the first paint and never
+  // move (hiding them once the scripts arrive made "Ben" jump); every later scene's text
   // rises into place as it arrives, and sinks back if you scroll up.
   // ====================================================
-  const heroInner = document.querySelector(".home-scene--hero .home-scene__inner");
-  if (heroInner) {
-    gsap.from(heroInner.querySelectorAll(".home-scene__eyebrow, .home-scene__title, .home-scene__sub, .home-scene__cta"), {
-      y: 22, autoAlpha: 0, duration: 1.2, ease: "power3.out", stagger: 0.12, delay: intro ? 0.1 : 0.25,
-      // after the wind tunnel page: when the portrait page arrives
-      scrollTrigger: intro ? { trigger: heroInner, start: "top 82%", toggleActions: "play none none reverse" } : undefined,
-    });
-  }
   gsap.utils.toArray(".home-scene:not(.home-scene--hero) .home-scene__inner").forEach((inner) => {
     const items = inner.querySelectorAll(
       ".home-scene__eyebrow, .home-scene__title, .home-scene__body, .home-outro__grid, .home-outro__contact, .home-ask, .home-visitors"
