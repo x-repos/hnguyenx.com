@@ -1089,6 +1089,26 @@ html.is-turning, html.is-turning * { cursor: grabbing !important; -webkit-user-s
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-ok) .hero-ben10 { animation: none; color: #d8ffd8; }
 }
+/* Phones and tablets: "Ben" holds still. The breath repaints the letters on every frame, and on an
+   iPhone they shook. The glow stays, as it is at the middle of a breath; nothing is animated. The line
+   has a layer of its own, so the floating photo and the orbit next to it do not redraw it. */
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .home-scene--hero .home-scene__title {
+    -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+  }
+  .hero-ben10,
+  .hero-ben10:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+    color: #e4ffe4;
+    text-shadow:
+      0 0 14px rgba(127, 255, 127, 0.45),
+      0 0 36px rgba(127, 255, 127, 0.22),
+      0 1px 2px rgba(0, 0, 0, 0.85);
+  }
+}
 
 /* ---------- Anonymous question box ---------- */
 .home-ask {
